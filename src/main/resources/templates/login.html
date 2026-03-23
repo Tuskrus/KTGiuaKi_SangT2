@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập hệ thống</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f7f6; display: flex; align-items: center; justify-content: center; height: 100vh; }
+        .login-card { width: 400px; padding: 2rem; border-radius: 10px; background: white; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .alert { font-size: 0.9rem; padding: 0.5rem 1rem; }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <h3 class="text-center mb-4 text-primary font-weight-bold">ĐĂNG NHẬP</h3>
+
+    <div th:if="${param.error}" class="alert alert-danger text-center mb-3">
+        Tên đăng nhập hoặc mật khẩu không đúng!
+    </div>
+    
+    <div th:if="${param.logout}" class="alert alert-info text-center mb-3">
+        Bạn đã đăng xuất thành công.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+        <div class="mb-3">
+            <label class="form-label text-secondary">Username</label>
+            <input type="text" name="username" class="form-control" placeholder="Nhập tên đăng nhập" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label text-secondary">Mật khẩu</label>
+            <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 mb-3 shadow-sm">Đăng nhập</button>
+    </form>
+
+    <div class="text-center mb-3 text-muted small">HOẶC</div>
+
+    <a th:href="@{/oauth2/authorization/google}" class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center shadow-sm">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" 
+             style="width:18px; margin-right:10px;">
+        Tiếp tục với Google
+    </a>
+
+    <div class="mt-4 text-center small">
+        <span class="text-muted">Bạn mới biết đến hệ thống?</span> 
+        <a href="/register" class="text-decoration-none fw-bold">Đăng ký ngay</a>
+    </div>
+</div>
+
+</body>
+</html>

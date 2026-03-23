@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Học Phần Của Tôi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <h2 class="text-center mb-4">HỌC PHẦN ĐÃ ĐĂNG KÝ</h2>
+
+    <div th:if="${enrollments == null or #lists.isEmpty(enrollments)}" 
+         class="alert alert-info text-center">
+        Bạn chưa đăng ký học phần nào.
+    </div>
+
+    <table th:if="${not #lists.isEmpty(enrollments)}" 
+           class="table table-bordered table-hover text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>STT</th>
+                <th>Tên Học Phần</th>
+                <th>Số tín chỉ</th>
+                <th>Giảng Viên</th>
+                <th>Ngày đăng ký</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="e, i : ${enrollments}">
+                <td th:text="${i.count}"></td>
+                <td th:text="${e.course.name}"></td>
+                <td th:text="${e.course.credits}"></td>
+                <td th:text="${e.course.lecturer}"></td>
+                <td th:text="${e.enrollDate}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="text-center mt-3">
+        <a href="/home" class="btn btn-secondary">Quay lại danh sách học phần</a>
+    </div>
+</div>
+</body>
+</html>
